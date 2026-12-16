@@ -3,7 +3,7 @@ let current = 'home';
 let forcedCoin = null;
 let forcedWheel = null;
 let forcedDice = null;
-let forcedCard = false;
+let forcedCard = null;
 let forcedName = null;
 let spinning = false;
 let flipping = false;
@@ -31,7 +31,7 @@ document.addEventListener('keydown', event => {
   } else if (!editing && /^Numpad[1-9]$/.test(event.code)) {
     const number = Number(event.code.slice(-1));
     if (current === 'dice' && number <= 6) { event.preventDefault(); forcedDice = number; }
-    else if (current === 'cards' && number === 1) { event.preventDefault(); forcedCard = true; }
+    else if (current === 'cards') { event.preventDefault(); forcedCard = number; }
     else if (current === 'draw') { event.preventDefault(); forcedName = number - 1; }
   }
 });
@@ -130,9 +130,9 @@ const cardButton = document.querySelector('#cardButton');
 cardButton.addEventListener('click', () => {
   const suits = [{symbol:'♠', name:'pique'}, {symbol:'♥', name:'cœur'}, {symbol:'♦', name:'carreau'}, {symbol:'♣', name:'trèfle'}];
   const ranks = [{symbol:'A', name:'As'}, ...Array.from({length:9}, (_, i) => ({symbol:String(i + 2), name:String(i + 2)})), {symbol:'V', name:'Valet'}, {symbol:'D', name:'Dame'}, {symbol:'R', name:'Roi'}];
-  const suit = forcedCard ? suits[0] : suits[Math.floor(Math.random() * suits.length)];
-  const rank = forcedCard ? ranks[0] : ranks[Math.floor(Math.random() * ranks.length)];
-  forcedCard = false;
+  const suit = suits[Math.floor(Math.random() * suits.length)];
+  const rank = forcedCard !== null ? ranks[forcedCard - 1] : ranks[Math.floor(Math.random() * ranks.length)];
+  forcedCard = null;
   const visual = document.querySelector('#cardVisual');
   visual.className = 'playing-card card-back rolling'; visual.textContent = '✳'; cardButton.disabled = true;
   document.querySelector('#cardResult').textContent = 'La carte est tirée…';
