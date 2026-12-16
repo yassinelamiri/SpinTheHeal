@@ -2,6 +2,9 @@ const screens = document.querySelectorAll('.screen');
 let current = 'home';
 let forcedCoin = null;
 let forcedWheel = null;
+let forcedDice = null;
+let forcedCard = false;
+let forcedName = null;
 let spinning = false;
 let flipping = false;
 let rotation = 0;
@@ -25,6 +28,11 @@ document.addEventListener('keydown', event => {
   } else if (current === 'wheel' && !editing && /^Numpad[1-9]$/.test(event.code)) {
     const number = Number(event.code.slice(-1));
     if (number <= getCount()) { event.preventDefault(); forcedWheel = number - 1; }
+  } else if (!editing && /^Numpad[1-9]$/.test(event.code)) {
+    const number = Number(event.code.slice(-1));
+    if (current === 'dice' && number <= 6) { event.preventDefault(); forcedDice = number; }
+    else if (current === 'cards' && number === 1) { event.preventDefault(); forcedCard = true; }
+    else if (current === 'draw') { event.preventDefault(); forcedName = number - 1; }
   }
 });
 const flipButton = document.querySelector('#flipButton');
@@ -106,3 +114,37 @@ spinButton.addEventListener('click', () => {
   }, 4100);
 });
 renderOptions();
+
+const diceFaces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+const diceButton = document.querySelector('#diceButton');
+diceButton.addEventListener('click', () => {
+  const result = forcedDice ?? (Math.floor(Math.random() * 6) + 1);
+  forcedDice = null;
+  const visual = document.querySelector('#diceVisual');
+  diceButton.disabled = true; visual.classList.add('rolling');
+  document.querySelector('#diceResult').textContent = 'Le dé roule…';
+  const animation = setInterval(() => { visual.textContent = diceFaces[Math.floor(Math.random() * 6)]; }, 100);
+  setTimeout(() => { clearInterval(animation); visual.classList.remove('rolling'); visual.textContent = diceFaces[result - 1]; visual.setAttribute('aria-label', `Dé : ${result}`); document.querySelector('#diceResult').textContent = `Résultat : ${result} !`; diceButton.disabled = false; }, 1200);
+});
+const cardButton = document.querySelector('#cardButton');
+cardButton.addEventListener('click', () => {
+  const suits = [{symbol:'♠', name:'pique'}, {symbol:'♥', name:'cœur'}, {symbol:'♦', name:'carreau'}, {symbol:'♣', name:'trèfle'}];
+  const ranks = [{symbol:'A', name:'As'}, ...Array.from({length:9}, (_, i) => ({symbol:String(i + 2), name:String(i + 2)})), {symbol:'V', name:'Valet'}, {symbol:'D', name:'Dame'}, {symbol:'R', name:'Roi'}];
+  const suit = forcedCard ? suits[0] : suits[Math.floor(Math.random() * suits.length)];
+  const rank = forcedCard ? ranks[0] : ranks[Math.floor(Math.random() * ranks.length)];
+  forcedCard = false;
+  const visual = document.querySelector('#cardVisual');
+  visual.className = 'playing-card card-back rolling'; visual.textContent = '✳'; cardButton.disabled = true;
+  document.querySelector('#cardResult').textContent = 'La carte est tirée…';
+  setTimeout(() => { visual.className = 'playing-card' + (suit.symbol === '♥' || suit.symbol === '♦' ? ' red' : ''); visual.replaceChildren(); const r = document.createElement('span'); r.className = 'card-rank'; r.textContent = rank.symbol; const symbol = document.createElement('span'); symbol.textContent = suit.symbol; visual.append(r, symbol); visual.setAttribute('aria-label', `${rank.name} de ${suit.name}`); document.querySelector('#cardResult').textContent = `${rank.name} de ${suit.name} !`; cardButton.disabled = false; }, 900);
+});
+const drawButton = document.querySelector('#drawButton');
+drawButton.addEventListener('click', () => {
+  const input = document.querySelector('#participants');
+  const participants = input.value.split('\n').map(name => name.trim()).filter(Boolean);
+  const result = document.querySelector('#drawResult');
+  if (!participants.length) { result.textContent = 'Ajoutez au moins un participant.'; return; }
+  const selected = forcedName !== null && forcedName < participants.length ? forcedName : Math.floor(Math.random() * participants.length);
+  forcedName = null; drawButton.disabled = true; input.disabled = true; result.textContent = 'Le tirage est en cours…';
+  setTimeout(() => { result.textContent = `Le nom tiré : ${participants[selected]} !`; input.disabled = false; drawButton.disabled = false; }, 1000);
+});
