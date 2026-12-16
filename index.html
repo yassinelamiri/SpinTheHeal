@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f7f2" />
+  <title>Au hasard — À vous de jouer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header"><a class="brand" href="#" aria-label="Au hasard, accueil"><span class="brand-mark">✳</span><span>au hasard<span class="brand-dot">.</span></span></a><span class="header-note"><span></span> LAISSEZ FAIRE LE DESTIN</span></header>
+    <main>
+      <section id="home" class="screen active home">
+        <div class="hero"><div class="eyebrow"><span class="sparkle">✳</span> UN PETIT COUP DE POUCE DU DESTIN</div><h1>Une décision ?<br><em>Laissez faire</em><br>le hasard<span class="period">.</span></h1><p>Les grandes décisions commencent parfois<br class="desktop"> par un simple jeu. Choisissez le vôtre.</p></div>
+        <div class="game-grid">
+          <button class="game-card coin-card" data-open="coin"><span class="card-top"><span class="card-number">01 / LE CLASSIQUE</span><span class="card-arrow">↗</span></span><span class="card-art coin-art"><span class="mini-coin"><span>✳</span></span><span class="orbit orbit-one">✦</span><span class="orbit orbit-two">✧</span></span><span class="card-bottom"><span><strong>Pile ou face</strong><small>Une pièce, deux possibilités.</small></span><span class="round-arrow">→</span></span></button>
+          <button class="game-card wheel-card" data-open="wheel"><span class="card-top"><span class="card-number">02 / LA SURPRISE</span><span class="card-arrow">↗</span></span><span class="card-art wheel-art"><span class="mini-pointer"></span><span class="mini-wheel"><i>✳</i></span><span class="wheel-spark">✦</span></span><span class="card-bottom"><span><strong>Spin the wheel</strong><small>Faites tourner les possibilités.</small></span><span class="round-arrow">→</span></span></button>
+        </div>
+        <div class="home-bottom"><span>FAITES VOTRE CHOIX</span><span>✳</span><span>ET QUE LE SORT EN DÉCIDE</span></div>
+      </section>
+      <section id="coin" class="screen game-screen"><button class="back" data-back>← <span>Retour aux jeux</span></button><div class="game-heading"><div class="eyebrow"><span class="sparkle">✳</span> LE CLASSIQUE</div><h2>À pile ou <em>face</em><span class="period">.</span></h2><p>Une question en tête ? Laissez la pièce décider.</p></div><div class="coin-stage"><span class="stage-star star-a">✳</span><span class="stage-star star-b">✦</span><div id="coinVisual" class="big-coin"><div class="coin-inner"><span class="coin-symbol">✳</span><span id="coinLabel">PILE</span></div></div><span class="coin-shadow"></span></div><div class="action-area"><p id="coinResult" class="result" aria-live="polite">Prêt à tenter votre chance ?</p><button id="flipButton" class="primary">Lancer la pièce <span>↗</span></button><p class="hint">UN LANCER, UNE RÉPONSE.</p></div></section>
+      <section id="wheel" class="screen game-screen wheel-screen"><button class="back" data-back>← <span>Retour aux jeux</span></button><div class="game-heading"><div class="eyebrow"><span class="sparkle">✳</span> LA SURPRISE</div><h2>Tournez la <em>roue</em><span class="period">.</span></h2><p>Ajoutez vos idées et laissez le hasard choisir.</p></div><div class="wheel-layout"><div class="wheel-play"><div class="wheel-wrap"><div class="pointer"></div><canvas id="wheelCanvas" width="700" height="700" aria-label="Roue des choix"></canvas><div class="wheel-center">✳</div></div><p id="wheelResult" class="result" aria-live="polite">À qui la chance ?</p><button id="spinButton" class="primary">Tourner la roue <span>↗</span></button></div><div class="options-panel"><div class="panel-heading"><div><span class="panel-kicker">VOTRE ROUE</span><h3>Les possibilités<span class="period">.</span></h3></div><span class="panel-icon">✳</span></div><p>Personnalisez les cases de votre roue.</p><div class="count-row"><label for="count">Nombre de cases</label><div class="stepper"><button id="minus" aria-label="Retirer une case">−</button><input id="count" type="number" min="1" max="9" value="4" aria-label="Nombre de cases"><button id="plus" aria-label="Ajouter une case">+</button></div></div><div id="optionList" class="option-list"></div><div class="panel-foot">✦ &nbsp; DE 1 À 9 POSSIBILITÉS</div></div></div></section>
+    </main><footer><span>FAIT POUR LES INDÉCIS, AVEC <span class="heart">♥</span></span><span>À VOUS DE JOUER <span class="footer-star">✳</span></span></footer>
+  </div><script src="app.js"></script>
+</body></html>
