@@ -6,7 +6,7 @@ let spinning = false;
 let flipping = false;
 let rotation = 0;
 let names = ['', '', '', '', '', '', '', '', ''];
-const colors = ['#c5d9a4', '#e9dfbf', '#a7c291', '#dce8c7', '#d3c9a7', '#b3cca2', '#eee7cf', '#9dbb8e', '#d2e1b5'];
+const colors = ['#dfc5a7', '#eee0ca', '#d0ad8c', '#ead8c2', '#cdb69f', '#d9bda1', '#f1e6d6', '#c6a181', '#e5cfb5'];
 function showScreen(id) {
   current = id;
   screens.forEach(screen => screen.classList.toggle('active', screen.id === id));
@@ -57,9 +57,9 @@ function drawWheel() {
     const start = -Math.PI / 2 + i * 2 * Math.PI / count;
     const end = -Math.PI / 2 + (i + 1) * 2 * Math.PI / count;
     ctx.beginPath(); ctx.moveTo(center, center); ctx.arc(center, center, radius, start, end); ctx.closePath();
-    ctx.fillStyle = colors[i]; ctx.fill(); ctx.strokeStyle = '#f9f8f3'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.fillStyle = colors[i]; ctx.fill(); ctx.strokeStyle = '#faf7f2'; ctx.lineWidth = 5; ctx.stroke();
     ctx.save(); ctx.translate(center, center); ctx.rotate((start + end) / 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#38543b'; ctx.font = '600 23px "DM Sans", sans-serif';
+    ctx.fillStyle = '#71543e'; ctx.font = '600 23px "DM Sans", sans-serif';
     const label = `${i + 1}. ${names[i] || 'Choix ' + (i + 1)}`;
     ctx.fillText(label.length > 22 ? label.slice(0, 19) + '…' : label, radius * .64, 0, radius * .58);
     ctx.restore();
