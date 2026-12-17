@@ -148,3 +148,46 @@ drawButton.addEventListener('click', () => {
   forcedName = null; drawButton.disabled = true; input.disabled = true; result.textContent = 'Le tirage est en cours…';
   setTimeout(() => { result.textContent = `Le nom tiré : ${participants[selected]} !`; input.disabled = false; drawButton.disabled = false; }, 1000);
 });
+
+const settingsButton = document.querySelector('#settingsButton');
+const settingsPanel = document.querySelector('#settingsPanel');
+const themeSelect = document.querySelector('#themeSelect');
+const languageSelect = document.querySelector('#languageSelect');
+const otherLanguages = document.querySelector('#otherLanguages');
+const translationStatus = document.querySelector('#translationStatus');
+settingsButton.addEventListener('click', () => {
+  settingsPanel.hidden = !settingsPanel.hidden;
+  settingsButton.setAttribute('aria-expanded', String(!settingsPanel.hidden));
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.settings-wrap')) { settingsPanel.hidden = true; settingsButton.setAttribute('aria-expanded', 'false'); }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !settingsPanel.hidden) { settingsPanel.hidden = true; settingsButton.setAttribute('aria-expanded', 'false'); settingsButton.focus(); }
+});
+function setTheme(theme) { document.body.classList.toggle('dark', theme === 'dark'); themeSelect.value = theme; }
+try { setTheme(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'); } catch (_) { setTheme('light'); }
+themeSelect.addEventListener('change', () => { setTheme(themeSelect.value); try { localStorage.setItem('theme', themeSelect.value); } catch (_) {} });
+function applyLanguage(language) {
+  if (language === 'other') { otherLanguages.hidden = false; translationStatus.textContent = ''; return; }
+  otherLanguages.hidden = true;
+  if (language === 'fr') {
+    document.cookie = 'googtrans=; Max-Age=0; path=/';
+    document.cookie = `googtrans=; Max-Age=0; path=/; domain=${location.hostname}`;
+    location.reload();
+    return;
+  }
+  const select = document.querySelector('.goog-te-combo');
+  if (!select) { translationStatus.textContent = 'La traduction est indisponible. Vérifiez votre connexion et réessayez.'; return; }
+  select.value = language;
+  if (select.value !== language) { translationStatus.textContent = 'Cette langue n’est pas disponible actuellement.'; return; }
+  translationStatus.textContent = '';
+  select.dispatchEvent(new Event('change', { bubbles: true }));
+}
+languageSelect.addEventListener('change', () => applyLanguage(languageSelect.value));
+const savedLanguage = document.cookie.match(/(?:^|;\s*)googtrans=\/fr\/([^;]+)/);
+if (savedLanguage) {
+  const selectedLanguage = decodeURIComponent(savedLanguage[1]);
+  languageSelect.value = Array.from(languageSelect.options).some(option => option.value === selectedLanguage) ? selectedLanguage : 'other';
+  otherLanguages.hidden = languageSelect.value !== 'other';
+}
